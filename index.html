@@ -1,454 +1,475 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="锤变——软件开发工作室，千锤百炼，方能蜕变">
-<title>锤变 | 软件开发工作室</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="锤变 = 随便，求其做软件，认真写代码。开发工作室 · 小程序 · Web · 数字产品">
+<title>锤变 | 求其做软件</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── RESET & VARS ── */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #080808;
-  --surface: #101010;
-  --surface-elevated: #161616;
-  --forge: #e65100;
-  --forge-bright: #ff6d00;
-  --amber: #ff8f00;
-  --ember: #bf360c;
-  --spark: #ffab00;
-  --cool-steel: #37474f;
-  --text: #d4d4d4;
-  --text-dim: #7a7a7a;
-  --text-bright: #f5f5f5;
-  --border: #262626;
-  --diagonal: 8deg;
+  --cream: #fff8ee;
+  --toy-red: #ff4d4d;
+  --toy-yellow: #ffd23f;
+  --toy-blue: #4dc9f6;
+  --toy-pink: #ff6b9d;
+  --toy-green: #4ce0b3;
+  --toy-purple: #c4b5fd;
+  --ink: #2d2d2d;
+  --ink-light: #5c5c5c;
 }
 
-html { scroll-behavior: smooth; background: var(--bg); }
+html { scroll-behavior: smooth; background: var(--cream); }
 
 body {
-  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
   line-height: 1.8;
   overflow-x: hidden;
 }
 
-/* ── NOISE OVERLAY ── */
-body::after {
+/* ── POLKA DOT BACKGROUND ── */
+body::before {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,77,77,0.08) 1px, transparent 1px),
+    radial-gradient(circle, rgba(77,201,246,0.08) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,210,63,0.08) 1px, transparent 1px);
+  background-size: 80px 80px, 120px 120px, 100px 100px;
+  background-position: 0 0, 40px 40px, 20px 60px;
 }
 
 /* ── TYPOGRAPHY ── */
-h1, h2, h3 { font-weight: 900; letter-spacing: 0.02em; }
-.mono { font-family: "Space Mono", "Courier New", monospace; }
+.playful { font-family: "ZCOOL KuaiLe", "Noto Sans SC", cursive; }
+.latin { font-family: "Fredoka", "Comic Sans MS", cursive; }
+
+/* ── SQUIGGLY DIVIDER ── */
+.squiggle {
+  height: 24px; background: repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 6px,
+    var(--toy-yellow) 6px, var(--toy-yellow) 8px,
+    transparent 8px, transparent 14px
+  );
+  margin: -12px 0; position: relative; z-index: 2;
+}
+.squiggle.pink { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-pink) 6px, var(--toy-pink) 8px, transparent 8px, transparent 14px); }
+.squiggle.blue { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-blue) 6px, var(--toy-blue) 8px, transparent 8px, transparent 14px); }
+.squiggle.green { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-green) 6px, var(--toy-green) 8px, transparent 8px, transparent 14px); }
 
 /* ── NAV ── */
 nav {
-  position: fixed; top: 0; width: 100%; z-index: 100;
-  padding: 18px 48px;
-  display: flex; justify-content: space-between; align-items: center;
-  background: linear-gradient(180deg, rgba(8,8,8,0.97) 60%, rgba(8,8,8,0) 100%);
-  transition: background 0.3s;
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; gap: 8px;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(16px);
+  padding: 10px 20px; border-radius: 50px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-nav.scrolled { background: rgba(8,8,8,0.95); backdrop-filter: blur(12px); }
-.logo { font-size: 1.3rem; font-weight: 900; color: var(--text-bright); letter-spacing: 3px; }
-.logo .forge { color: var(--forge-bright); }
-.nav-links { display: flex; gap: 36px; }
-.nav-links a {
-  color: var(--text-dim); text-decoration: none;
-  font-family: "Space Mono", monospace; font-size: 0.8rem;
-  text-transform: uppercase; letter-spacing: 1px;
-  transition: color 0.25s, text-shadow 0.25s; position: relative;
+nav:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateX(-50%) translateY(-2px); }
+nav a {
+  text-decoration: none; color: var(--ink); font-size: 0.85rem;
+  font-weight: 500; padding: 6px 14px; border-radius: 20px;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.nav-links a::after {
-  content: ""; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
-  background: var(--forge-bright); transition: width 0.3s;
-}
-.nav-links a:hover { color: var(--forge-bright); text-shadow: 0 0 12px rgba(255,109,0,0.4); }
-.nav-links a:hover::after { width: 100%; }
+nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
 
 /* ── HERO ── */
 .hero {
   min-height: 100vh; display: flex; flex-direction: column;
-  justify-content: center; align-items: center; text-align: center;
-  padding: 0 24px; position: relative;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(230,81,0,0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 30% 70%, rgba(191,54,12,0.06) 0%, transparent 60%),
-    var(--bg);
+  align-items: center; justify-content: center; text-align: center;
+  padding: 0 24px; position: relative; z-index: 2;
 }
 
-/* Diagonal strike lines */
-.hero::before {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    repeating-linear-gradient(75deg, transparent, transparent 80px, rgba(230,81,0,0.015) 80px, rgba(230,81,0,0.015) 81px);
-  pointer-events: none;
+/* CSS Toy Hammer */
+.toy-hammer {
+  position: relative; width: 140px; height: 200px; margin-bottom: 8px;
+  animation: hammerFloat 3s ease-in-out infinite;
+}
+@keyframes hammerFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+.toy-hammer .head {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 70px; border-radius: 26px;
+  background: linear-gradient(180deg, #ff6b6b 0%, #ee5a24 100%);
+  box-shadow:
+    inset 0 -6px 0 rgba(0,0,0,0.1),
+    inset 0 6px 12px rgba(255,255,255,0.3),
+    0 8px 24px rgba(238,90,36,0.3);
+}
+.toy-hammer .head::after {
+  content: ""; position: absolute; top: 12px; left: 18px;
+  width: 24px; height: 16px; border-radius: 50%;
+  background: rgba(255,255,255,0.5); transform: rotate(-15deg);
+}
+.toy-hammer .head .star {
+  position: absolute; font-size: 0.9rem; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); z-index: 2;
+}
+.toy-hammer .handle {
+  position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 120px; border-radius: 9px;
+  background: linear-gradient(180deg, #ffd23f 0%, #f0a500 100%);
+  box-shadow: inset 2px 0 4px rgba(255,255,255,0.4), inset -2px 0 4px rgba(0,0,0,0.08);
+}
+.toy-hammer .handle::after {
+  content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: 6px; height: 30px; border-radius: 3px;
+  background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.1) 4px, rgba(0,0,0,0.1) 6px);
+}
+/* Inflatable valve */
+.toy-hammer .valve {
+  position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 16px; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #ddd 0%, #bbb 100%);
 }
 
-/* Floating sparks */
-.hero .spark {
-  position: absolute; width: 2px; height: 2px; background: var(--spark);
-  border-radius: 50%; animation: floatUp 4s ease-in-out infinite; opacity: 0;
-}
-.hero .spark:nth-child(1) { left: 15%; top: 70%; animation-delay: 0s; }
-.hero .spark:nth-child(2) { left: 35%; top: 75%; animation-delay: 1.2s; }
-.hero .spark:nth-child(3) { left: 65%; top: 68%; animation-delay: 2.5s; }
-.hero .spark:nth-child(4) { left: 80%; top: 72%; animation-delay: 0.8s; }
-.hero .spark:nth-child(5) { left: 50%; top: 78%; animation-delay: 3s; }
-
-@keyframes floatUp {
-  0% { transform: translateY(0) scale(0); opacity: 0; }
-  15% { opacity: 1; transform: translateY(-20px) scale(2); }
-  30% { opacity: 0.6; transform: translateY(-50px) scale(0.5); }
-  100% { opacity: 0; transform: translateY(-180px) scale(0); }
-}
-
-/* Hero type */
-.hero .brand {
-  font-size: clamp(4rem, 10vw, 9rem);
-  font-weight: 900; line-height: 1;
+.hero h1 {
+  font-family: "ZCOOL KuaiLe", cursive; font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 400; line-height: 1.1; color: var(--ink);
   position: relative; z-index: 2;
-  background: linear-gradient(180deg, #f5f5f5 0%, #a0a0a0 60%, #6a6a6a 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none;
-  filter: drop-shadow(0 2px 8px rgba(230,81,0,0.3));
-  animation: brandEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.hero .brand .hot {
-  background: linear-gradient(180deg, var(--forge-bright) 0%, var(--ember) 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hero h1 .c1 { color: var(--toy-red); }
+.hero h1 .c2 { color: var(--toy-blue); }
+
+.hero .subtitle {
+  font-family: "Fredoka", cursive;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: var(--ink-light); margin-top: 8px; z-index: 2;
+}
+.hero .subtitle .equal { color: var(--toy-pink); font-weight: 700; }
+
+.hero .cantotag {
+  display: inline-block; margin-top: 16px; padding: 8px 24px;
+  background: var(--toy-yellow); border-radius: 50px;
+  font-family: "ZCOOL KuaiLe", cursive; font-size: 1.1rem;
+  color: var(--ink); transform: rotate(-2deg);
+  box-shadow: 0 4px 12px rgba(255,210,63,0.3);
+  z-index: 2;
 }
 
-@keyframes brandEnter {
-  from { opacity: 0; filter: drop-shadow(0 20px 40px rgba(230,81,0,0.6)) blur(8px); transform: translateY(20px); }
-  to   { opacity: 1; filter: drop-shadow(0 2px 8px rgba(230,81,0,0.3)) blur(0); transform: translateY(0); }
+/* Floating toy emojis */
+.floaties { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.floaty {
+  position: absolute; font-size: 2rem; animation: floatAround 8s ease-in-out infinite;
+  opacity: 0.5;
+}
+.floaty:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; font-size: 2.5rem; }
+.floaty:nth-child(2) { top: 20%; right: 12%; animation-delay: -2s; font-size: 1.8rem; }
+.floaty:nth-child(3) { top: 60%; left: 8%; animation-delay: -4s; font-size: 2.2rem; }
+.floaty:nth-child(4) { top: 65%; right: 10%; animation-delay: -6s; font-size: 3rem; }
+.floaty:nth-child(5) { top: 40%; left: 50%; animation-delay: -3s; font-size: 1.5rem; }
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-30px) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+  75% { transform: translateY(-40px) rotate(2deg); }
 }
 
-.hero .tagline {
-  font-family: "Space Mono", monospace;
-  font-size: clamp(0.85rem, 2vw, 1rem);
-  color: var(--text-dim); letter-spacing: 3px; text-transform: uppercase;
-  margin-top: 20px; z-index: 2;
-  animation: fadeUp 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Scroll hint */
+.scroll-me {
+  position: absolute; bottom: 30px; display: flex; flex-direction: column; align-items: center;
+  gap: 6px; z-index: 2; animation: bounceHint 1.8s ease-in-out infinite;
+}
+.scroll-me span { font-size: 1.5rem; }
+.scroll-me .txt { font-size: 0.7rem; color: var(--ink-light); font-family: "Fredoka", cursive; letter-spacing: 2px; }
+@keyframes bounceHint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
 }
 
-.hero .motto {
-  margin-top: 40px; z-index: 2;
-  font-size: 1.05rem; color: var(--text-dim);
-  letter-spacing: 6px;
-  animation: fadeUp 1s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* ── SPEECH BUBBLE ── */
+.speech {
+  background: #fff; border-radius: 28px; padding: 32px 36px;
+  position: relative; box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border: 3px solid var(--toy-blue);
+  max-width: 600px; margin: 0 auto 40px;
 }
-.hero .motto em { font-style: normal; color: var(--amber); }
+.speech::after {
+  content: ""; position: absolute; bottom: -20px; left: 60px;
+  width: 0; height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 20px solid var(--toy-blue);
+}
+.speech::before {
+  content: ""; position: absolute; bottom: -14px; left: 63px;
+  width: 0; height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 17px solid #fff;
+  z-index: 2;
+}
+.speech.pink { border-color: var(--toy-pink); }
+.speech.pink::after { border-top-color: var(--toy-pink); }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Scroll indicator */
-.scroll-indicator {
-  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-  z-index: 2; animation: fadeUp 1s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.scroll-indicator .line {
-  width: 1px; height: 48px; background: linear-gradient(180deg, var(--forge-bright), transparent);
-  margin: 0 auto 8px; animation: pulse 2s ease-in-out infinite;
-}
-.scroll-indicator span {
-  font-family: "Space Mono", monospace; font-size: 0.65rem;
-  color: var(--text-dim); letter-spacing: 2px;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
-}
-
-/* ── SECTION COMMON ── */
-section { position: relative; z-index: 2; padding: 100px 24px; }
-.section-label {
-  font-family: "Space Mono", monospace; font-size: 0.7rem; letter-spacing: 3px;
-  color: var(--forge-bright); text-transform: uppercase; margin-bottom: 16px;
-}
-.section-title {
-  font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900;
-  color: var(--text-bright); margin-bottom: 48px; line-height: 1.3;
-}
-.section-title .dim { color: var(--text-dim); font-weight: 400; }
-
-.container { max-width: 960px; margin: 0 auto; }
-
-/* ── DIVIDER ── */
-.divider {
-  width: 60px; height: 2px; background: linear-gradient(90deg, var(--forge-bright), transparent);
-  margin: 0 0 32px;
-}
+/* ── SECTION ── */
+section { position: relative; z-index: 2; padding: 80px 24px; }
+.container { max-width: 880px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head .emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+.section-head h2 { font-family: "ZCOOL KuaiLe", cursive; font-size: 2rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+.section-head p { color: var(--ink-light); font-size: 0.95rem; }
 
 /* ── SERVICES ── */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
+.services {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
 }
-.service-card {
-  background: var(--surface);
-  padding: 48px 32px;
-  position: relative; overflow: hidden;
-  transition: background 0.4s;
+.svc-card {
+  background: #fff; border-radius: 28px; padding: 36px 28px;
+  text-align: center; position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  border: 3px solid transparent;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: rotate(0deg);
 }
-.service-card:hover { background: var(--surface-elevated); }
-
-/* Hammer-strike accent on hover */
-.service-card::before {
-  content: "";
-  position: absolute; top: -50%; right: -50%;
-  width: 100%; height: 200%;
-  background: radial-gradient(circle at center, rgba(230,81,0,0.06) 0%, transparent 70%);
-  opacity: 0; transition: opacity 0.5s;
-}
-.service-card:hover::before { opacity: 1; }
-
-.service-card .num {
-  font-family: "Space Mono", monospace;
-  font-size: 0.7rem; color: var(--forge-bright); letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-.service-card h3 {
-  font-size: 1.3rem; color: var(--text-bright); margin-bottom: 12px;
-}
-.service-card p {
-  font-size: 0.9rem; color: var(--text-dim); line-height: 1.7;
+.svc-card:nth-child(1) { border-color: var(--toy-red); transform: rotate(-1deg); }
+.svc-card:nth-child(2) { border-color: var(--toy-blue); transform: rotate(1deg); }
+.svc-card:nth-child(3) { border-color: var(--toy-green); }
+.svc-card:hover { transform: translateY(-8px) rotate(0deg); box-shadow: 0 12px 36px rgba(0,0,0,0.10); }
+.svc-card .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+.svc-card h3 { font-family: "ZCOOL KuaiLe", cursive; font-size: 1.3rem; font-weight: 400; margin-bottom: 8px; }
+.svc-card p { color: var(--ink-light); font-size: 0.9rem; line-height: 1.7; }
+.svc-card .num {
+  position: absolute; top: -14px; right: 20px;
+  font-family: "Fredoka", cursive; font-size: 3rem;
+  color: rgba(0,0,0,0.04); font-weight: 700;
 }
 
-/* ── PRODUCTS ── */
-#products { background: var(--surface); }
-.product-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
-.product-item {
-  background: var(--bg);
-  padding: 36px 40px;
-  display: flex; align-items: center; gap: 32px;
-  transition: background 0.3s;
+/* ── PRODUCT TOY BLOCKS ── */
+.product-blocks { display: flex; flex-direction: column; gap: 16px; }
+.toy-block {
+  display: flex; align-items: center; gap: 24px; padding: 28px 32px;
+  background: #fff; border-radius: 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-left: 6px solid var(--toy-yellow);
 }
-.product-item:hover { background: var(--surface-elevated); }
-
-.product-item .dot {
-  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-  background: var(--amber); box-shadow: 0 0 12px rgba(255,143,0,0.5);
-}
-.product-item .dot.dim { background: var(--cool-steel); box-shadow: none; }
-.product-item h3 { font-size: 1.15rem; color: var(--text-bright); margin-bottom: 4px; }
-.product-item p { font-size: 0.85rem; color: var(--text-dim); }
-.product-item .badge {
-  display: inline-block; margin-top: 8px; padding: 4px 14px;
-  font-family: "Space Mono", monospace; font-size: 0.65rem;
-  letter-spacing: 1px; text-transform: uppercase;
-  border: 1px solid var(--border); color: var(--text-dim);
-  border-radius: 2px;
+.toy-block:hover { transform: translateX(6px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+.toy-block:nth-child(2) { border-left-color: var(--toy-pink); }
+.toy-block:nth-child(3) { border-left-color: var(--toy-blue); }
+.toy-block .toy-icon { font-size: 2.5rem; flex-shrink: 0; width: 60px; text-align: center; }
+.toy-block h3 { font-family: "ZCOOL KuaiLe", cursive; font-size: 1.15rem; font-weight: 400; }
+.toy-block p { color: var(--ink-light); font-size: 0.85rem; margin-top: 4px; }
+.toy-block .toy-badge {
+  display: inline-block; margin-top: 8px; padding: 4px 16px;
+  border-radius: 50px; font-size: 0.75rem; font-family: "Fredoka", cursive;
+  background: var(--toy-yellow); color: var(--ink);
 }
 
-/* ── ABOUT ── */
-.about-block {
-  border-left: 1px solid var(--border);
-  padding-left: 32px; max-width: 600px;
+/* ── ABOUT COMIC PANEL ── */
+.comic-panel {
+  background: #fff; border-radius: 28px; padding: 40px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border: 3px solid var(--ink); position: relative;
 }
-.about-block p {
-  font-size: 1.05rem; color: var(--text-dim); line-height: 2;
+.comic-panel::before {
+  content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 2px dashed var(--toy-yellow); border-radius: 22px; pointer-events: none;
 }
-.about-block .highlight { color: var(--amber); }
+.comic-panel h3 { font-family: "ZCOOL KuaiLe", cursive; font-size: 1.3rem; font-weight: 400; margin-bottom: 16px; }
+.comic-panel p { color: var(--ink-light); line-height: 2; }
+.comic-panel .highlight { background: linear-gradient(180deg, transparent 60%, var(--toy-yellow) 60%); padding: 0 4px; }
+.comic-panel .canto { font-family: "ZCOOL KuaiLe", cursive; color: var(--toy-pink); font-size: 1.2rem; }
 
 /* ── CONTACT ── */
-#contact { background: var(--surface); }
-.contact-block {
-  display: flex; flex-direction: column; gap: 16px;
+.contact-box {
+  text-align: center; background: #fff; border-radius: 28px; padding: 48px 32px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04); border: 3px dashed var(--toy-blue);
 }
-.contact-block a {
-  font-family: "Space Mono", monospace; font-size: 1.1rem;
-  color: var(--forge-bright); text-decoration: none;
-  transition: color 0.2s, text-shadow 0.2s;
-  letter-spacing: 1px;
+.contact-box a {
+  font-family: "Fredoka", cursive; font-size: 1.3rem; color: var(--toy-red);
+  text-decoration: none; transition: all 0.3s; display: inline-block;
 }
-.contact-block a:hover {
-  color: var(--forge-bright);
-  text-shadow: 0 0 20px rgba(230,81,0,0.6);
-}
+.contact-box a:hover { transform: scale(1.1) rotate(-2deg); text-shadow: 2px 2px 0 var(--toy-yellow); }
 
 /* ── FOOTER ── */
 footer {
-  padding: 40px 24px; text-align: center;
-  font-family: "Space Mono", monospace;
-  font-size: 0.65rem; color: var(--text-dim); letter-spacing: 1px;
-  border-top: 1px solid var(--border);
+  text-align: center; padding: 40px 24px; position: relative; z-index: 2;
+  font-size: 0.8rem; color: var(--ink-light);
 }
-footer span { color: var(--forge-bright); }
+footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out infinite; font-size: 1.5rem; }
 
 /* ── REVEAL ── */
-.reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ── MOBILE ── */
 @media (max-width: 768px) {
-  nav { padding: 14px 20px; }
-  .nav-links { gap: 18px; }
-  .nav-links a { font-size: 0.7rem; }
-  section { padding: 64px 16px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .service-card { padding: 32px 24px; }
-  .product-item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px 24px; }
-  .hero .brand { font-size: 3.5rem; }
+  nav { top: auto; bottom: 16px; gap: 4px; padding: 8px 14px; }
+  nav a { font-size: 0.75rem; padding: 5px 10px; }
+  section { padding: 48px 16px; }
+  .services { grid-template-columns: 1fr; }
+  .toy-block { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 3.5rem; }
+  .comic-panel { padding: 24px; }
 }
 </style>
 </head>
 <body>
 
-<nav id="navbar">
-  <div class="logo"><span class="forge">锤</span>变</div>
-  <div class="nav-links">
-    <a href="#services">服务</a>
-    <a href="#products">产品</a>
-    <a href="#about">关于</a>
-    <a href="#contact">联系</a>
-  </div>
+<nav>
+  <a href="#services">做咩</a>
+  <a href="#products">搞紧</a>
+  <a href="#about">我哋</a>
+  <a href="#contact">搵我</a>
 </nav>
 
 <header class="hero">
-  <span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span>
-  <h1 class="brand">锤<span class="hot">变</span></h1>
-  <p class="tagline">Software Development Studio</p>
-  <p class="motto">千<em>锤</em>百炼&emsp;方能蜕<em>变</em></p>
-  <div class="scroll-indicator">
-    <div class="line"></div>
-    <span>SCROLL</span>
+  <div class="floaties">
+    <span class="floaty">&#x1F9F8;</span>
+    <span class="floaty">&#x1FA81;</span>
+    <span class="floaty">&#x1F3C0;</span>
+    <span class="floaty">&#x1F973;</span>
+    <span class="floaty">&#x1F308;</span>
+  </div>
+
+  <!-- Toy Hammer -->
+  <div class="toy-hammer">
+    <div class="head"><span class="star">&#x2B50;</span></div>
+    <div class="handle"></div>
+    <div class="valve"></div>
+  </div>
+
+  <h1><span class="c1">锤</span><span class="c2">变</span></h1>
+  <p class="subtitle">tsuibian <span class="equal">=</span> 随便</p>
+  <p class="cantotag">求其啦，认真㗎</p>
+
+  <div class="scroll-me">
+    <span>&#x1F447;</span>
+    <span class="txt">碌落去</span>
   </div>
 </header>
 
+<div class="squiggle"></div>
+
 <section id="services">
   <div class="container">
-    <div class="section-label reveal">— What We Do</div>
-    <h2 class="section-title reveal">锻造<span class="dim">数字产品</span></h2>
-    <div class="divider reveal"></div>
-    <div class="services-grid reveal">
-      <div class="service-card">
-        <div class="num">01</div>
+    <div class="section-head reveal">
+      <span class="emoji">&#x1F6E0;&#xFE0F;</span>
+      <h2>做啲乜嘢</h2>
+      <p>随便做，但认真做。呢三个字系我哋嘅诚意。</p>
+    </div>
+    <div class="services reveal">
+      <div class="svc-card">
+        <span class="num">01</span>
+        <span class="icon">&#x1F4F1;</span>
         <h3>小程序开发</h3>
-        <p>微信生态全链路：账号注册、架构设计、功能开发、备案上线，从原石到成品的完整锻打</p>
+        <p>微信小程序一条龙——注册、设计、开发、备案、上线。求其倾下偈，认真写代码。</p>
       </div>
-      <div class="service-card">
-        <div class="num">02</div>
+      <div class="svc-card">
+        <span class="num">02</span>
+        <span class="icon">&#x1F310;</span>
         <h3>Web 应用</h3>
-        <p>响应式网站、SaaS 工具、后台管理系统，前后端一体化交付，经得起高温考验</p>
+        <p>网站、SaaS、后台系统。你讲得出，我哋写得到。是但唔代表求其，交足货。</p>
       </div>
-      <div class="service-card">
-        <div class="num">03</div>
+      <div class="svc-card">
+        <span class="num">03</span>
+        <span class="icon">&#x1FA84;</span>
         <h3>数字产品</h3>
-        <p>独立软件工具、游戏化互动产品，多端分发。每一款产品都经过反复淬火与打磨</p>
+        <p>独立小工具、游戏化互动、多平台分发。玩具锤都可以打造真功夫。</p>
       </div>
     </div>
   </div>
 </section>
+
+<div class="squiggle pink"></div>
 
 <section id="products">
   <div class="container">
-    <div class="section-label reveal">— Workbench</div>
-    <h2 class="section-title reveal">锻造中<span class="dim">的产品</span></h2>
-    <div class="divider reveal"></div>
-    <div class="product-list reveal">
-      <div class="product-item">
-        <div class="dot"></div>
+    <div class="section-head reveal">
+      <span class="emoji">&#x1F528;</span>
+      <h2>搞紧啲乜</h2>
+      <p>开发中，咪催。锤仔要一下一下𢱕。</p>
+    </div>
+    <div class="product-blocks reveal">
+      <div class="toy-block">
+        <span class="toy-icon">&#x1F4F2;</span>
         <div>
           <h3>小程序产品</h3>
-          <p>首个微信小程序正在开发中</p>
-          <span class="badge">锻 造 中</span>
+          <p>首个小程序正在𢱕紧，就快出炉</p>
+          <span class="toy-badge">𢱕 紧</span>
         </div>
       </div>
-      <div class="product-item">
-        <div class="dot dim"></div>
+      <div class="toy-block">
+        <span class="toy-icon">&#x1F3AE;</span>
         <div>
-          <h3>Web 工具</h3>
-          <p>数字工具产品线规划中，即将点火开锤</p>
-          <span class="badge">备 料 中</span>
+          <h3>Web 小工具</h3>
+          <p>几个得意嘅小工具排紧队，陆续有嚟</p>
+          <span class="toy-badge">排 队 中</span>
         </div>
       </div>
-      <div class="product-item">
-        <div class="dot dim"></div>
+      <div class="toy-block">
+        <span class="toy-icon">&#x1F388;</span>
         <div>
-          <h3>更多产品</h3>
-          <p>持续关注锻造进度，每一锤都在靠近蜕变</p>
-          <span class="badge">待 开 炉</span>
+          <h3>更多惊喜</h3>
+          <p>仲有好多谂法未开炉，stay tuned 啦</p>
+          <span class="toy-badge">谂 紧 计</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<div class="squiggle blue"></div>
+
 <section id="about">
   <div class="container">
-    <div class="section-label reveal">— About</div>
-    <h2 class="section-title reveal">关于<span class="dim">锤变</span></h2>
-    <div class="divider reveal"></div>
-    <div class="about-block reveal">
+    <div class="section-head reveal">
+      <span class="emoji">&#x1F9B8;</span>
+      <h2>我哋系边个</h2>
+    </div>
+    <div class="comic-panel reveal">
+      <h3>「锤变」咪就系「随便」啰。</h3>
       <p>
-        我们相信好的软件产品来自<span class="highlight">反复锻打</span>——<br>
-        从矿石到铁，从铁到钢，<br>
-        每一次迭代都是一次<span class="highlight">锤击</span>，<br>
-        每一次重构都是一次<span class="highlight">淬火</span>。<br>
-        不交付未经打磨的粗糙原型，<br>
-        不满足于"能用就行"的半成品。<br>
-        专注将创意转化为<span class="highlight">可靠、好用、能赚钱</span>的数字产品。
+        我哋系一间<span class="highlight">求其得嚟又认真</span>嘅软件开发工作室。<br><br>
+        个名系玩谐音——粤语「锤变」听落就系「随便」。<br>
+        好似攞住个<span class="highlight">玩具锤</span>，睇落好hea，<br>
+        但𢱕落去一样<span class="highlight">起到货</span>。<br><br>
+        我哋唔钟意吹到天花龙凤，<br>
+        倾偈随便，交代码认真。<br>
+        玩具锤都可以打造真功夫。<br><br>
+        <span class="canto">求其做软件，认真写代码。</span>
       </p>
     </div>
   </div>
 </section>
 
+<div class="squiggle green"></div>
+
 <section id="contact">
   <div class="container">
-    <div class="section-label reveal">— Get in Touch</div>
-    <h2 class="section-title reveal">开炉<span class="dim">联系</span></h2>
-    <div class="divider reveal"></div>
-    <div class="contact-block reveal">
+    <div class="section-head reveal">
+      <span class="emoji">&#x1F4E7;</span>
+      <h2>搵我倾偈</h2>
+      <p>有嘢想搞？有idea想倾？随便send个email过嚟。</p>
+    </div>
+    <div class="contact-box reveal">
       <a href="mailto:linkle996@gmail.com">linkle996@gmail.com</a>
-      <p style="color:var(--text-dim);font-size:0.85rem;">有合作意向或产品建议？欢迎来邮件聊聊。</p>
+      <p style="margin-top:12px;color:var(--ink-light);font-size:0.9rem;">唔使客气，当自己屋企得㗎喇</p>
     </div>
   </div>
 </section>
 
 <footer>
-  &copy; 2026 <span>锤变</span>软件开发工作室&emsp;tsuibian.com
+  <span class="hammer">&#x1F528;</span><br>
+  &copy; 2026 锤变软件开发工作室 &ensp; tsuibian.com
 </footer>
 
 <script>
-// Nav scroll effect
-const nav = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 80);
-});
-
-// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+    if (entry.isIntersecting) entry.target.classList.add('visible');
   });
 }, { threshold: 0.15 });
-
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-observer.observe(document.querySelector('.hero .tagline'));
-observer.observe(document.querySelector('.hero .motto'));
 </script>
 </body>
 </html>
