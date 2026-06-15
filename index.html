@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="锤变 = 随便，求其做软件，认真写代码。开发工作室 · 小程序 · Web · 数字产品">
-<title>锤变 | 求其做软件</title>
+<meta name="description" content="锤变 = 随便，求其做软件，认真写代码。软件开发工作室 · 小程序 · Web · 数字产品">
+<title>锤变 | 软件开发工作室</title>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── RESET & VARS ── */
@@ -17,7 +17,6 @@
   --toy-blue: #4dc9f6;
   --toy-pink: #ff6b9d;
   --toy-green: #4ce0b3;
-  --toy-purple: #c4b5fd;
   --ink: #2d2d2d;
   --ink-light: #5c5c5c;
 }
@@ -32,14 +31,13 @@ body {
   overflow-x: hidden;
 }
 
-/* ── POLKA DOT BACKGROUND ── */
+/* ── POLKA DOT BG ── */
 body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(255,77,77,0.08) 1px, transparent 1px),
-    radial-gradient(circle, rgba(77,201,246,0.08) 1px, transparent 1px),
-    radial-gradient(circle, rgba(255,210,63,0.08) 1px, transparent 1px);
+    radial-gradient(circle, rgba(255,77,77,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(77,201,246,0.06) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,210,63,0.06) 1px, transparent 1px);
   background-size: 80px 80px, 120px 120px, 100px 100px;
   background-position: 0 0, 40px 40px, 20px 60px;
 }
@@ -48,16 +46,8 @@ body::before {
 .playful { font-family: "ZCOOL KuaiLe", "Noto Sans SC", cursive; }
 .latin { font-family: "Fredoka", "Comic Sans MS", cursive; }
 
-/* ── SQUIGGLY DIVIDER ── */
-.squiggle {
-  height: 24px; background: repeating-linear-gradient(
-    -45deg,
-    transparent, transparent 6px,
-    var(--toy-yellow) 6px, var(--toy-yellow) 8px,
-    transparent 8px, transparent 14px
-  );
-  margin: -12px 0; position: relative; z-index: 2;
-}
+/* ── SQUIGGLE DIVIDER ── */
+.squiggle { height: 24px; margin: -12px 0; position: relative; z-index: 2; background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-yellow) 6px, var(--toy-yellow) 8px, transparent 8px, transparent 14px); }
 .squiggle.pink { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-pink) 6px, var(--toy-pink) 8px, transparent 8px, transparent 14px); }
 .squiggle.blue { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-blue) 6px, var(--toy-blue) 8px, transparent 8px, transparent 14px); }
 .squiggle.green { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--toy-green) 6px, var(--toy-green) 8px, transparent 8px, transparent 14px); }
@@ -65,25 +55,40 @@ body::before {
 /* ── NAV ── */
 nav {
   position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-  z-index: 100; display: flex; gap: 8px;
-  background: rgba(255,255,255,0.85); backdrop-filter: blur(16px);
-  padding: 10px 20px; border-radius: 50px;
+  z-index: 100; display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.88); backdrop-filter: blur(16px);
+  padding: 8px 16px; border-radius: 50px;
   box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-nav:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateX(-50%) translateY(-2px); }
+nav:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); }
+nav .nav-links { display: flex; gap: 4px; }
 nav a {
-  text-decoration: none; color: var(--ink); font-size: 0.85rem;
-  font-weight: 500; padding: 6px 14px; border-radius: 20px;
+  text-decoration: none; color: var(--ink); font-size: 0.82rem;
+  font-weight: 500; padding: 5px 12px; border-radius: 20px;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
+nav a:hover { background: var(--toy-yellow); transform: scale(1.06); }
+/* Lang switcher */
+.lang-switch {
+  display: flex; gap: 2px; margin-left: 8px; padding-left: 8px;
+}
+.lang-switch button {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 0.72rem; padding: 4px 8px; border-radius: 12px;
+  color: var(--ink-light); font-family: "Noto Sans SC", sans-serif;
+  transition: all 0.2s;
+}
+.lang-switch button:hover { background: #f0f0f0; }
+.lang-switch button.active {
+  background: var(--toy-blue); color: #fff; font-weight: 700;
+}
 
 /* ── HERO ── */
 .hero {
   min-height: 100vh; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center;
-  padding: 0 24px; position: relative; z-index: 2;
+  padding: 0 24px 60px; position: relative; z-index: 2;
 }
 
 /* CSS Toy Hammer */
@@ -99,19 +104,12 @@ nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: 100px; height: 70px; border-radius: 26px;
   background: linear-gradient(180deg, #ff6b6b 0%, #ee5a24 100%);
-  box-shadow:
-    inset 0 -6px 0 rgba(0,0,0,0.1),
-    inset 0 6px 12px rgba(255,255,255,0.3),
-    0 8px 24px rgba(238,90,36,0.3);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.1), inset 0 6px 12px rgba(255,255,255,0.3), 0 8px 24px rgba(238,90,36,0.3);
 }
 .toy-hammer .head::after {
   content: ""; position: absolute; top: 12px; left: 18px;
   width: 24px; height: 16px; border-radius: 50%;
   background: rgba(255,255,255,0.5); transform: rotate(-15deg);
-}
-.toy-hammer .head .star {
-  position: absolute; font-size: 0.9rem; top: 50%; left: 50%;
-  transform: translate(-50%, -50%); z-index: 2;
 }
 .toy-hammer .handle {
   position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
@@ -119,12 +117,6 @@ nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
   background: linear-gradient(180deg, #ffd23f 0%, #f0a500 100%);
   box-shadow: inset 2px 0 4px rgba(255,255,255,0.4), inset -2px 0 4px rgba(0,0,0,0.08);
 }
-.toy-hammer .handle::after {
-  content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-  width: 6px; height: 30px; border-radius: 3px;
-  background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.1) 4px, rgba(0,0,0,0.1) 6px);
-}
-/* Inflatable valve */
 .toy-hammer .valve {
   position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
   width: 12px; height: 16px; border-radius: 4px 4px 0 0;
@@ -133,33 +125,29 @@ nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
 
 .hero h1 {
   font-family: "ZCOOL KuaiLe", cursive; font-size: clamp(4rem, 12vw, 8rem);
-  font-weight: 400; line-height: 1.1; color: var(--ink);
-  position: relative; z-index: 2;
+  font-weight: 400; line-height: 1.1; color: var(--ink); position: relative; z-index: 2;
 }
 .hero h1 .c1 { color: var(--toy-red); }
 .hero h1 .c2 { color: var(--toy-blue); }
 
 .hero .subtitle {
   font-family: "Fredoka", cursive;
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
   color: var(--ink-light); margin-top: 8px; z-index: 2;
 }
 .hero .subtitle .equal { color: var(--toy-pink); font-weight: 700; }
 
-.hero .cantotag {
+.hero .tag-box {
   display: inline-block; margin-top: 16px; padding: 8px 24px;
   background: var(--toy-yellow); border-radius: 50px;
-  font-family: "ZCOOL KuaiLe", cursive; font-size: 1.1rem;
+  font-family: "ZCOOL KuaiLe", cursive; font-size: 1.05rem;
   color: var(--ink); transform: rotate(-2deg);
-  box-shadow: 0 4px 12px rgba(255,210,63,0.3);
-  z-index: 2;
+  box-shadow: 0 4px 12px rgba(255,210,63,0.3); z-index: 2;
 }
 
-/* Floating toy emojis */
 .floaties { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .floaty {
-  position: absolute; font-size: 2rem; animation: floatAround 8s ease-in-out infinite;
-  opacity: 0.5;
+  position: absolute; font-size: 2rem; animation: floatAround 8s ease-in-out infinite; opacity: 0.45;
 }
 .floaty:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; font-size: 2.5rem; }
 .floaty:nth-child(2) { top: 20%; right: 12%; animation-delay: -2s; font-size: 1.8rem; }
@@ -173,42 +161,15 @@ nav a:hover { background: var(--toy-yellow); transform: scale(1.08); }
   75% { transform: translateY(-40px) rotate(2deg); }
 }
 
-/* Scroll hint */
 .scroll-me {
-  position: absolute; bottom: 30px; display: flex; flex-direction: column; align-items: center;
-  gap: 6px; z-index: 2; animation: bounceHint 1.8s ease-in-out infinite;
+  position: absolute; bottom: 30px; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; z-index: 2; animation: bounceHint 1.8s ease-in-out infinite;
 }
 .scroll-me span { font-size: 1.5rem; }
-.scroll-me .txt { font-size: 0.7rem; color: var(--ink-light); font-family: "Fredoka", cursive; letter-spacing: 2px; }
 @keyframes bounceHint {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(12px); }
 }
-
-/* ── SPEECH BUBBLE ── */
-.speech {
-  background: #fff; border-radius: 28px; padding: 32px 36px;
-  position: relative; box-shadow: 0 2px 20px rgba(0,0,0,0.04);
-  border: 3px solid var(--toy-blue);
-  max-width: 600px; margin: 0 auto 40px;
-}
-.speech::after {
-  content: ""; position: absolute; bottom: -20px; left: 60px;
-  width: 0; height: 0;
-  border-left: 16px solid transparent;
-  border-right: 16px solid transparent;
-  border-top: 20px solid var(--toy-blue);
-}
-.speech::before {
-  content: ""; position: absolute; bottom: -14px; left: 63px;
-  width: 0; height: 0;
-  border-left: 13px solid transparent;
-  border-right: 13px solid transparent;
-  border-top: 17px solid #fff;
-  z-index: 2;
-}
-.speech.pink { border-color: var(--toy-pink); }
-.speech.pink::after { border-top-color: var(--toy-pink); }
 
 /* ── SECTION ── */
 section { position: relative; z-index: 2; padding: 80px 24px; }
@@ -225,10 +186,8 @@ section { position: relative; z-index: 2; padding: 80px 24px; }
 .svc-card {
   background: #fff; border-radius: 28px; padding: 36px 28px;
   text-align: center; position: relative;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
-  border: 3px solid transparent;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04); border: 3px solid transparent;
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform: rotate(0deg);
 }
 .svc-card:nth-child(1) { border-color: var(--toy-red); transform: rotate(-1deg); }
 .svc-card:nth-child(2) { border-color: var(--toy-blue); transform: rotate(1deg); }
@@ -243,7 +202,7 @@ section { position: relative; z-index: 2; padding: 80px 24px; }
   color: rgba(0,0,0,0.04); font-weight: 700;
 }
 
-/* ── PRODUCT TOY BLOCKS ── */
+/* ── PRODUCTS ── */
 .product-blocks { display: flex; flex-direction: column; gap: 16px; }
 .toy-block {
   display: flex; align-items: center; gap: 24px; padding: 28px 32px;
@@ -264,11 +223,11 @@ section { position: relative; z-index: 2; padding: 80px 24px; }
   background: var(--toy-yellow); color: var(--ink);
 }
 
-/* ── ABOUT COMIC PANEL ── */
+/* ── ABOUT ── */
 .comic-panel {
   background: #fff; border-radius: 28px; padding: 40px;
   box-shadow: 0 2px 20px rgba(0,0,0,0.04);
-  border: 3px solid var(--ink); position: relative;
+  border: 3px solid var(--ink); position: relative; max-width: 680px; margin: 0 auto;
 }
 .comic-panel::before {
   content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
@@ -277,7 +236,7 @@ section { position: relative; z-index: 2; padding: 80px 24px; }
 .comic-panel h3 { font-family: "ZCOOL KuaiLe", cursive; font-size: 1.3rem; font-weight: 400; margin-bottom: 16px; }
 .comic-panel p { color: var(--ink-light); line-height: 2; }
 .comic-panel .highlight { background: linear-gradient(180deg, transparent 60%, var(--toy-yellow) 60%); padding: 0 4px; }
-.comic-panel .canto { font-family: "ZCOOL KuaiLe", cursive; color: var(--toy-pink); font-size: 1.2rem; }
+.comic-panel .canto { font-family: "ZCOOL KuaiLe", cursive; color: var(--toy-pink); font-size: 1.1rem; }
 
 /* ── CONTACT ── */
 .contact-box {
@@ -295,16 +254,24 @@ footer {
   text-align: center; padding: 40px 24px; position: relative; z-index: 2;
   font-size: 0.8rem; color: var(--ink-light);
 }
-footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out infinite; font-size: 1.5rem; }
 
 /* ── REVEAL ── */
 .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+/* Lang visibility */
+[data-lang] { display: none; }
+[data-lang].show { display: revert; }
+/* inline elements */
+span[data-lang].show, a[data-lang].show { display: inline; }
+div[data-lang].show { display: block; }
+
 /* ── MOBILE ── */
 @media (max-width: 768px) {
-  nav { top: auto; bottom: 16px; gap: 4px; padding: 8px 14px; }
-  nav a { font-size: 0.75rem; padding: 5px 10px; }
+  nav { top: auto; bottom: 16px; gap: 2px; padding: 6px 12px; flex-wrap: wrap; justify-content: center; }
+  nav a { font-size: 0.7rem; padding: 4px 8px; }
+  .lang-switch { margin-left: 2px; padding-left: 2px; }
+  .lang-switch button { font-size: 0.65rem; padding: 3px 6px; }
   section { padding: 48px 16px; }
   .services { grid-template-columns: 1fr; }
   .toy-block { flex-direction: column; text-align: center; }
@@ -316,10 +283,21 @@ footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out in
 <body>
 
 <nav>
-  <a href="#services">做咩</a>
-  <a href="#products">搞紧</a>
-  <a href="#about">我哋</a>
-  <a href="#contact">搵我</a>
+  <div class="nav-links">
+    <a href="#services" data-lang="zh-CN zh-HK">服务</a>
+    <a href="#services" data-lang="en">Services</a>
+    <a href="#products" data-lang="zh-CN zh-HK">产品</a>
+    <a href="#products" data-lang="en">Products</a>
+    <a href="#about" data-lang="zh-CN zh-HK">关于</a>
+    <a href="#about" data-lang="en">About</a>
+    <a href="#contact" data-lang="zh-CN zh-HK">联系</a>
+    <a href="#contact" data-lang="en">Contact</a>
+  </div>
+  <div class="lang-switch">
+    <button data-lang="zh-CN" class="active">简</button>
+    <button data-lang="zh-HK">繁</button>
+    <button data-lang="en">EN</button>
+  </div>
 </nav>
 
 <header class="hero">
@@ -331,50 +309,68 @@ footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out in
     <span class="floaty">&#x1F308;</span>
   </div>
 
-  <!-- Toy Hammer -->
   <div class="toy-hammer">
-    <div class="head"><span class="star">&#x2B50;</span></div>
+    <div class="head"></div>
     <div class="handle"></div>
     <div class="valve"></div>
   </div>
 
   <h1><span class="c1">锤</span><span class="c2">变</span></h1>
-  <p class="subtitle">tsuibian <span class="equal">=</span> 随便</p>
-  <p class="cantotag">求其啦，认真㗎</p>
+  <p class="subtitle">tsuibian <span class="equal">=</span> <span data-lang="zh-CN zh-HK">随便</span><span data-lang="en">whatever</span></p>
+
+  <div class="tag-box" data-lang="zh-CN">玩具锤也能打造真功夫</div>
+  <div class="tag-box" data-lang="zh-HK">玩具鎚都可以打造真功夫</div>
+  <div class="tag-box" data-lang="en">toy hammer, real craft</div>
 
   <div class="scroll-me">
     <span>&#x1F447;</span>
-    <span class="txt">碌落去</span>
   </div>
 </header>
 
 <div class="squiggle"></div>
 
+<!-- ── SERVICES ── -->
 <section id="services">
   <div class="container">
     <div class="section-head reveal">
       <span class="emoji">&#x1F6E0;&#xFE0F;</span>
-      <h2>做啲乜嘢</h2>
-      <p>随便做，但认真做。呢三个字系我哋嘅诚意。</p>
+      <h2 data-lang="zh-CN">我们做什么</h2>
+      <h2 data-lang="zh-HK">我哋做咩</h2>
+      <h2 data-lang="en">What We Do</h2>
+      <p data-lang="zh-CN">随便聊聊，认真交付。每行代码都是诚意。</p>
+      <p data-lang="zh-HK">求其傾偈，認真交貨。每行代碼都係誠意。</p>
+      <p data-lang="en">Casual chats, serious code. Every line delivered with intent.</p>
     </div>
     <div class="services reveal">
       <div class="svc-card">
         <span class="num">01</span>
         <span class="icon">&#x1F4F1;</span>
-        <h3>小程序开发</h3>
-        <p>微信小程序一条龙——注册、设计、开发、备案、上线。求其倾下偈，认真写代码。</p>
+        <h3 data-lang="zh-CN">小程序开发</h3>
+        <h3 data-lang="zh-HK">小程序開發</h3>
+        <h3 data-lang="en">Mini Programs</h3>
+        <p data-lang="zh-CN">微信生态全链路——注册、开发、备案、上线，从零到一全程陪伴</p>
+        <p data-lang="zh-HK">微信生態全鏈路——注冊、開發、備案、上線，從零到一全程陪伴</p>
+        <p data-lang="en">WeChat ecosystem from end to end — registration, development, filing, launch. We go from zero to one with you.</p>
       </div>
       <div class="svc-card">
         <span class="num">02</span>
         <span class="icon">&#x1F310;</span>
-        <h3>Web 应用</h3>
-        <p>网站、SaaS、后台系统。你讲得出，我哋写得到。是但唔代表求其，交足货。</p>
+        <h3 data-lang="zh-CN">Web 应用</h3>
+        <h3 data-lang="zh-HK">Web 應用</h3>
+        <h3 data-lang="en">Web Apps</h3>
+        <p data-lang="zh-CN">网站、SaaS 工具、后台管理系统。你说得出，我们写得出</p>
+        <p data-lang="zh-HK">網站、SaaS 工具、後台管理系統。你講得出，我哋寫得到</p>
+        <p data-lang="en">Websites, SaaS tools, admin dashboards. You name it, we build it.</p>
       </div>
       <div class="svc-card">
         <span class="num">03</span>
         <span class="icon">&#x1FA84;</span>
-        <h3>数字产品</h3>
-        <p>独立小工具、游戏化互动、多平台分发。玩具锤都可以打造真功夫。</p>
+        <h3 data-lang="zh-CN">数字产品</h3>
+        <h3 data-lang="zh-HK">數字產品</h3>
+        <h3 data-lang="en">Digital Products</h3>
+        <p data-lang="zh-CN">独立工具、游戏化互动、多平台分发。小锤子敲出大作品</p>
+        <p data-lang="zh-HK">獨立工具、遊戲化互動、多平台分發。小鎚仔敲出大作品</p>
+        <p data-lang="en">Standalone tools, gamified interactions, cross-platform distribution. Small hammer, big impact.</p>
       </div>
     </div>
   </div>
@@ -382,36 +378,59 @@ footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out in
 
 <div class="squiggle pink"></div>
 
+<!-- ── PRODUCTS ── -->
 <section id="products">
   <div class="container">
     <div class="section-head reveal">
       <span class="emoji">&#x1F528;</span>
-      <h2>搞紧啲乜</h2>
-      <p>开发中，咪催。锤仔要一下一下𢱕。</p>
+      <h2 data-lang="zh-CN">正在锻造</h2>
+      <h2 data-lang="zh-HK">鍛造進行中</h2>
+      <h2 data-lang="en">In the Forge</h2>
+      <p data-lang="zh-CN">产品在开发中，锤子要一下一下敲</p>
+      <p data-lang="zh-HK">產品開發中，鎚仔要一下一下𢱕</p>
+      <p data-lang="en">Products in development — one strike at a time</p>
     </div>
     <div class="product-blocks reveal">
       <div class="toy-block">
         <span class="toy-icon">&#x1F4F2;</span>
         <div>
-          <h3>小程序产品</h3>
-          <p>首个小程序正在𢱕紧，就快出炉</p>
-          <span class="toy-badge">𢱕 紧</span>
+          <h3 data-lang="zh-CN">小程序产品</h3>
+          <h3 data-lang="zh-HK">小程序產品</h3>
+          <h3 data-lang="en">Mini Program</h3>
+          <p data-lang="zh-CN">首个小程序正在开发中，即将出炉</p>
+          <p data-lang="zh-HK">首個小程序開發中，就快出爐</p>
+          <p data-lang="en">First mini program in the works — almost ready</p>
+          <span class="toy-badge" data-lang="zh-CN">锻造中</span>
+          <span class="toy-badge" data-lang="zh-HK">鍛造中</span>
+          <span class="toy-badge" data-lang="en">Forging</span>
         </div>
       </div>
       <div class="toy-block">
         <span class="toy-icon">&#x1F3AE;</span>
         <div>
-          <h3>Web 小工具</h3>
-          <p>几个得意嘅小工具排紧队，陆续有嚟</p>
-          <span class="toy-badge">排 队 中</span>
+          <h3 data-lang="zh-CN">Web 小工具</h3>
+          <h3 data-lang="zh-HK">Web 小工具</h3>
+          <h3 data-lang="en">Web Tools</h3>
+          <p data-lang="zh-CN">几个有趣的工具正在排队，陆续有来</p>
+          <p data-lang="zh-HK">幾個有趣嘅工具排緊隊，陸續有嚟</p>
+          <p data-lang="en">A few handy tools in the pipeline — more soon</p>
+          <span class="toy-badge" data-lang="zh-CN">排队中</span>
+          <span class="toy-badge" data-lang="zh-HK">排隊中</span>
+          <span class="toy-badge" data-lang="en">Queued</span>
         </div>
       </div>
       <div class="toy-block">
         <span class="toy-icon">&#x1F388;</span>
         <div>
-          <h3>更多惊喜</h3>
-          <p>仲有好多谂法未开炉，stay tuned 啦</p>
-          <span class="toy-badge">谂 紧 计</span>
+          <h3 data-lang="zh-CN">更多惊喜</h3>
+          <h3 data-lang="zh-HK">更多驚喜</h3>
+          <h3 data-lang="en">More Surprises</h3>
+          <p data-lang="zh-CN">还有更多想法没开炉，敬请期待</p>
+          <p data-lang="zh-HK">仲有好多諗法未開爐，敬請期待</p>
+          <p data-lang="en">More ideas brewing — stay tuned</p>
+          <span class="toy-badge" data-lang="zh-CN">构思中</span>
+          <span class="toy-badge" data-lang="zh-HK">構思中</span>
+          <span class="toy-badge" data-lang="en">Ideating</span>
         </div>
       </div>
     </div>
@@ -420,23 +439,47 @@ footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out in
 
 <div class="squiggle blue"></div>
 
+<!-- ── ABOUT ── -->
 <section id="about">
   <div class="container">
     <div class="section-head reveal">
       <span class="emoji">&#x1F9B8;</span>
-      <h2>我哋系边个</h2>
+      <h2 data-lang="zh-CN">关于我们</h2>
+      <h2 data-lang="zh-HK">關於我哋</h2>
+      <h2 data-lang="en">About Us</h2>
     </div>
     <div class="comic-panel reveal">
-      <h3>「锤变」咪就系「随便」啰。</h3>
-      <p>
-        我哋系一间<span class="highlight">求其得嚟又认真</span>嘅软件开发工作室。<br><br>
-        个名系玩谐音——粤语「锤变」听落就系「随便」。<br>
-        好似攞住个<span class="highlight">玩具锤</span>，睇落好hea，<br>
-        但𢱕落去一样<span class="highlight">起到货</span>。<br><br>
-        我哋唔钟意吹到天花龙凤，<br>
-        倾偈随便，交代码认真。<br>
-        玩具锤都可以打造真功夫。<br><br>
-        <span class="canto">求其做软件，认真写代码。</span>
+      <h3 data-lang="zh-CN">"锤变"就是"随便"。</h3>
+      <h3 data-lang="zh-HK">「錘變」就係「隨便」。</h3>
+      <h3 data-lang="en">"Chuibian" means "whatever".</h3>
+      <p data-lang="zh-CN">
+        名字是粤语谐音梗——"锤变"在广东话里听起来就是<span class="highlight">"随便"</span>。<br><br>
+        我们是一间<span class="highlight">随性但认真</span>的软件开发工作室。<br>
+        就像拿着一把玩具锤——看着挺随意，<br>
+        但敲下去<span class="highlight">一样能出活</span>。<br><br>
+        不爱吹牛画饼，聊需求大方随便，<br>
+        写代码全力以赴。<br><br>
+        <span class="canto">玩具锤，真功夫。</span>
+      </p>
+      <p data-lang="zh-HK">
+        個名係粵語諧音——「錘變」喺廣東話聽落就係<span class="highlight">「隨便」</span>。<br><br>
+        我哋係一間<span class="highlight">隨性得嚟又認真</span>嘅軟件開發工作室。<br>
+        就好似拎住個玩具鎚——睇落好 hea，<br>
+        但𢱕落去<span class="highlight">一樣起到貨</span>。<br><br>
+        唔鍾意吹到天花龍鳳，傾偈隨便，<br>
+        交代碼認真。<br><br>
+        <span class="canto">玩具鎚，真功夫。</span>
+      </p>
+      <p data-lang="en">
+        The name is a Cantonese pun — <span class="highlight">"Chuibian" (锤变)</span><br>
+        sounds exactly like <span class="highlight">"whatever" (随便)</span>.<br><br>
+        We're a software studio that's<br>
+        <span class="highlight">casual on the outside, serious on the inside</span>.<br>
+        Picture a toy hammer — looks playful,<br>
+        but it <span class="highlight">gets the job done</span>.<br><br>
+        No buzzwords, no empty promises.<br>
+        We keep conversations easy and code rock-solid.<br><br>
+        <span class="canto" style="font-size:1rem;">Toy hammer. Real craft.</span>
       </p>
     </div>
   </div>
@@ -444,32 +487,70 @@ footer .hammer { display: inline-block; animation: hammerFloat 2s ease-in-out in
 
 <div class="squiggle green"></div>
 
+<!-- ── CONTACT ── -->
 <section id="contact">
   <div class="container">
     <div class="section-head reveal">
       <span class="emoji">&#x1F4E7;</span>
-      <h2>搵我倾偈</h2>
-      <p>有嘢想搞？有idea想倾？随便send个email过嚟。</p>
+      <h2 data-lang="zh-CN">来聊聊</h2>
+      <h2 data-lang="zh-HK">嚟傾下偈</h2>
+      <h2 data-lang="en">Say Hello</h2>
+      <p data-lang="zh-CN">有想法？有需求？随便发个邮件过来。</p>
+      <p data-lang="zh-HK">有諗法？有需求？隨便 send 個 email 過嚟。</p>
+      <p data-lang="en">Got an idea? Need something built? Drop us a line.</p>
     </div>
     <div class="contact-box reveal">
       <a href="mailto:linkle996@gmail.com">linkle996@gmail.com</a>
-      <p style="margin-top:12px;color:var(--ink-light);font-size:0.9rem;">唔使客气，当自己屋企得㗎喇</p>
+      <p style="margin-top:12px;color:var(--ink-light);font-size:0.9rem;" data-lang="zh-CN">不用客气，随便聊</p>
+      <p style="margin-top:12px;color:var(--ink-light);font-size:0.9rem;" data-lang="zh-HK">唔使客氣，隨便傾</p>
+      <p style="margin-top:12px;color:var(--ink-light);font-size:0.9rem;" data-lang="en">No pressure — let's talk</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <span class="hammer">&#x1F528;</span><br>
-  &copy; 2026 锤变软件开发工作室 &ensp; tsuibian.com
+  <span style="font-size:1.5rem;">&#x1F528;</span><br>
+  &copy; 2026 <span data-lang="zh-CN">锤变软件开发工作室</span><span data-lang="zh-HK">錘變軟件開發工作室</span><span data-lang="en">Chuibian Software Studio</span> &ensp; <span data-lang="zh-CN zh-HK">鄂ICP备XXXXXXXX号</span><span data-lang="en">&nbsp;</span> &ensp; tsuibian.com
 </footer>
 
 <script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
+(function() {
+  const LANG_KEY = 'chuibian-lang';
+  let current = localStorage.getItem(LANG_KEY) || 'zh-CN';
+
+  function switchTo(lang) {
+    current = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang;
+
+    // Hide all lang elements, then show matching
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      const langs = el.getAttribute('data-lang').split(' ');
+      el.classList.toggle('show', langs.includes(lang));
+    });
+
+    // Update button states
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+
+  // Bind buttons
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => switchTo(btn.getAttribute('data-lang')));
   });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Init
+  switchTo(current);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
 </script>
 </body>
 </html>
