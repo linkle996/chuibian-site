@@ -294,9 +294,9 @@ div[data-lang].show { display: block; }
     <a href="#contact" data-lang="en">Contact</a>
   </div>
   <div class="lang-switch">
-    <button data-lang="zh-CN" class="active">简</button>
-    <button data-lang="zh-HK">繁</button>
-    <button data-lang="en">EN</button>
+    <button data-switch-to="zh-CN" class="active">简</button>
+    <button data-switch-to="zh-HK">繁</button>
+    <button data-switch-to="en">EN</button>
   </div>
 </nav>
 
@@ -531,13 +531,13 @@ div[data-lang].show { display: block; }
 
     // Update button states
     document.querySelectorAll('.lang-switch button').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      btn.classList.toggle('active', btn.getAttribute('data-switch-to') === lang);
     });
   }
 
   // Bind buttons
   document.querySelectorAll('.lang-switch button').forEach(btn => {
-    btn.addEventListener('click', () => switchTo(btn.getAttribute('data-lang')));
+    btn.addEventListener('click', () => switchTo(btn.getAttribute('data-switch-to')));
   });
 
   // Init
